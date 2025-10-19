@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveTo - Premium Visa Immigration Consultant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* 🌙 Premium Modern Theme */
+    :root {
+      --bg-dark: #0f1724;
+      --accent: #cba35b;
+      --accent-light: #f7e4b2;
+      --text-light: #f8f9fa;
+      --text-muted: #b8c1d0;
+      --panel: #1b2433;
+      --cream-bg: #f9f7f4;
+      --success: #4CAF50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--cream-bg);
+      color: #111;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 1rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    header {
+      background: linear-gradient(rgba(15, 23, 36, 0.85), rgba(15, 23, 36, 0.9)), 
+                  url('https://images.unsplash.com/photo-1551524164-6ca5e3aa8c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--text-light);
+      text-align: center;
+      padding: 10rem 1rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(203, 163, 91, 0.1), transparent 70%);
+      transform: rotate(25deg);
+      z-index: 0;
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+      letter-spacing: -0.5px;
+      z-index: 1;
+      position: relative;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      color: var(--accent-light);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      margin-top: 2rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(203, 163, 91, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(203, 163, 91, 0.4);
+    }
+
+    section {
+      padding: 5rem 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--bg-dark);
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .small-section {
+      background: var(--panel);
+      color: var(--text-light);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 3rem auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .small-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .small-section p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--bg-dark);
+    }
+
+    .card p {
+      color: #555;
+    }
+
+    .services, .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .services-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .services-image {
+      flex: 1;
+      min-width: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .services-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .services-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .services ul {
+      list-style: none;
+      line-height: 2.5;
+      margin-top: 1.5rem;
+    }
+
+    .services ul li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .services ul li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .contact-card h3 {
+      color: var(--bg-dark);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-card h3 i {
+      color: var(--accent);
+    }
+
+    .contact-card p {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .contact-card p i {
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .stats {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 4rem 10%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .testimonials {
+      background: var(--cream-bg);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    /* .testimonial-card::before {
+      content: """;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 4rem;
+      color: var(--accent-light);
+      font-family: Georgia, serif;
+      opacity: 0.3;
+    } */
+
+    .testimonial-text {
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      color: #555;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-dark);
+      font-weight: bold;
+    }
+
+    .author-info h4 {
+      color: var(--bg-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .author-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .countries {
+      text-align: center;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .country-item {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    .country-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .country-flag {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .country-item h4 {
+      color: var(--bg-dark);
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      padding: 4rem 1rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-column h3 {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-column ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--panel);
+      color: var(--text-light);
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--panel);
+    }
+
+    /* ✨ Animation */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 🪶 Responsive */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      section {
+        padding: 3rem 1.5rem;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark);
+        flex-direction: column;
+        padding: 1rem 0;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .services, .contact {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">MoveTo</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#how">How We Work</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- 🌍 Hero Section -->
+  <header id="home">
+    <h1>Move To</h1>
+    <H2>Visa Immigration Consultant</H2>
+    <div class="tagline">Your Pathway to Global Opportunities</div>
+    <p>"Navigating Immigration Made Easy for Indian Citizens! We specialize in making your dreams of studying, working, or settling abroad a reality with our expert guidance and personalized approach."</p>
+    <a href="#contact" class="btn-primary">Book Free Consultation</a>
+  </header>
+
+  <!-- 📊 Stats Section -->
+  <section class="stats" data-animate>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>500+</h3>
+        <p>Successful Visas</p>
+      </div>
+      <div class="stat-item">
+        <h3>15+</h3>
+        <p>Countries Covered</p>
+      </div>
+      <div class="stat-item">
+        <h3>98%</h3>
+        <p>Success Rate</p>
+      </div>
+      <div class="stat-item">
+        <h3>10+</h3>
+        <p>Years Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧭 How we deal -->
+  <section id="how" data-animate>
+    <div class="small-section">
+      <h2>How We Deal with the Visa Process</h2>
+      <p>
+        We simplify your visa journey through comprehensive documentation guidance, mock interview sessions, 
+        and real-time application tracking to ensure smooth approval without stress. Our step-by-step approach 
+        makes the complex immigration process straightforward and manageable.
+      </p>
+      <a href="#contact" class="btn-primary" style="margin-top:1.5rem;">Get Personalized Consultation</a>
+    </div>
+  </section>
+
+  <!-- 🌍 Countries Section -->
+  <section class="countries" data-animate>
+    <div class="section-title">
+      <h2>Popular Destinations</h2>
+    </div>
+    <div class="country-grid">
+      <div class="country-item">
+        <div class="country-flag">🇨🇦</div>
+        <h4>Canada</h4>
+      </div>
+      <div class="country-item">
+        <div class="country-flag">🇺🇸</div>
+        <h4>USA</h4>
+      </div>
+      <div class="country-item">
+        <div class="country-flag">🇦🇺</div>
+        <h4>Australia</h4>
+      </div>
+      <div class="country-item">
+        <div class="country-flag">🇬🇧</div>
+        <h4>UK</h4>
+      </div>
+      <div class="country-item">
+        <div class="country-flag">🇩🇪</div>
+        <h4>Germany</h4>
+      </div>
+      <div class="country-item">
+        <div class="country-flag">🇳🇿</div>
+        <h4>New Zealand</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚖️ Main Practices -->
+  <section data-animate>
+    <div class="section-title">
+      <h2>Our Main Services</h2>
+    </div>
+    <div class="practice-grid">
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3>Study Visa</h3>
+        <p>Comprehensive support for students applying for foreign education visas with university selection and application assistance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Work Permit</h3>
+        <p>End-to-end work visa applications ensuring compliance with international standards and job search support.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <h3>PR Services</h3>
+        <p>Permanent residency application guidance with documentation and eligibility assessment.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Family Sponsorship</h3>
+        <p>Assistance with family sponsorship visas to reunite with your loved ones abroad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💬 Testimonials Section -->
+  <section class="testimonials" id="testimonials" data-animate>
+    <div class="section-title">
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "MoveTo helped me get my Canadian visa approved in just 3 weeks. Their attention to detail and constant updates made the process completely stress-free!"
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div class="author-info">
+            <h4>Rahul Sharma</h4>
+            <p>Canada Student Visa</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "Excellent service and very professional team. They guided me through every step of my UK work visa process. Highly recommended!"
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div class="author-info">
+            <h4>Sneha Kapoor</h4>
+            <p>UK Work Visa</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          "I was struggling with my Australian PR application until I found MoveTo. Their expertise made all the difference. Thank you for making my dream come true!"
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AP</div>
+          <div class="author-info">
+            <h4>Ankit Patel</h4>
+            <p>Australia PR</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🤝 Services + Contact -->
+  <section id="contact" data-animate>
+    <div class="section-title">
+      <h2>Our Services & Contact</h2>
+    </div>
+    <div class="services">
+      <div class="services-image">
+        <img src="./image.jpg" alt="Professional Consultation">
+      </div>
+      <div class="services-content">
+        <h2>Our Comprehensive Services</h2>
+        <ul>
+          <li>Free Initial Visa Consultation</li>
+          <li>Document Preparation & Verification</li>
+          <li>University & College Admissions</li>
+          <li>Job Search Assistance</li>
+          <li>Immigration Counseling</li>
+          <li>Post-Visa Settlement Support</li>
+        </ul>
+
+        <div class="contact-info">
+          <div class="contact-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+            <p><i class="fas fa-location-dot"></i> Model Town, Karnal, Haryana</p>
+            <p><i class="fas fa-phone"></i> +91 86830 31899</p>
+            <p><i class="fas fa-envelope"></i> servicesmoveto@gmail.com</p>
+          </div>
+
+          <div class="contact-card">
+            <h3><i class="fas fa-clock"></i> Office Hours</h3>
+            <p>Monday - Friday: 9:00am – 6:00pm</p>
+            <p>Saturday: 10:00am – 4:00pm</p>
+            <p>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>MoveTo Immigration</h3>
+        <p>Your trusted partner for visa and immigration services. We help turn your dreams of living abroad into reality.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#how">How We Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Our Services</h3>
+        <ul>
+          <li><a href="#">Study Visa</a></li>
+          <li><a href="#">Work Permit</a></li>
+          <li><a href="#">PR Services</a></li>
+          <li><a href="#">Family Sponsorship</a></li>
+          <li><a href="#">Document Verification</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Model Town, Panipat</li>
+          <li><i class="fas fa-phone"></i> +91 86458 91789</li>
+          <li><i class="fas fa-envelope"></i> move.to.consult@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 MoveTo Immigration Consultancy. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // ✨ Fade-in Animation on Scroll
+    const animatedItems = document.querySelectorAll('[data-animate]');
+    const revealOnScroll = () => {
+      animatedItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          item.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
